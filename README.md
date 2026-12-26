@@ -25,6 +25,6 @@ Not affiliated with Google or Samsung.
 ## Release
 
 1. Raise `versionCode` and `versionName` in `app/AndroidManifest.xml`.
-2. Run the **Release** workflow from the Actions tab, or push a matching tag such as `v1.3`.
+2. Push a matching tag, such as `v1.3`. The **Release** workflow runs only on version tags.
 
 The workflow needs a repository secret named `KEYSTORE_BASE64` with the contents of `key.jks` encoded as base64.

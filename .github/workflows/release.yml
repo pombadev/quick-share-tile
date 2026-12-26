@@ -1,8 +1,7 @@
 name: Release
 
-# Run it from the Actions tab, or push a tag such as v1.3.
+# Runs only when a version tag such as v1.3 is pushed.
 on:
-  workflow_dispatch:
   push:
     tags: ["v*"]
 
@@ -22,11 +21,10 @@ jobs:
         run: |
           version=$(sed -n 's/.*android:versionName="\([0-9.]*\)".*/\1/p' app/AndroidManifest.xml)
           test -n "$version"
-          if [ "$GITHUB_REF_TYPE" = tag ] && [ "$GITHUB_REF_NAME" != "v$version" ]; then
+          if [ "$GITHUB_REF_NAME" != "v$version" ]; then
             echo "::error::Tag $GITHUB_REF_NAME does not match versionName $version"
             exit 1
           fi
-          echo "TAG=v$version" >> "$GITHUB_ENV"
 
       - name: Restore signing key
         env:
@@ -56,8 +54,14 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "$TAG" QuickShareTile.apk --target "$GITHUB_SHA" \
-            --title "Quick Share Tile ${TAG#v}" --generate-notes
+          tag=$GITHUB_REF_NAME
+          # If the tag was made by publishing a release on the website, add the APK to that release.
+          if gh release view "$tag" >/dev/null 2>&1; then
+            gh release upload "$tag" QuickShareTile.apk --clobber
+          else
+            gh release create "$tag" QuickShareTile.apk --verify-tag \
+              --title "Quick Share Tile ${tag#v}" --generate-notes
+          fi
 
       - name: Remove signing key
         if: always()
