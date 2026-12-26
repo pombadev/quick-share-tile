@@ -1,0 +1,1 @@
+<resources><style name="AppTheme" parent="@android:style/Theme.Material.Light.NoActionBar"><item name="android:windowBackground">@color/bg</item></style><color name="bg">#FFF4FBF8</color><color name="icon_bg">#FF00695C</color></resources>
