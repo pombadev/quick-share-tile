@@ -13,10 +13,11 @@ import java.util.List;
 final class Targets {
     static final String SAMSUNG = "com.samsung.android.app.sharelive";
     static final String GMS = "com.google.android.gms";
+    /** Tried in this order: Google first, Samsung as the fallback. */
     private static final String[] KNOWN = {
-        SAMSUNG + "/" + SAMSUNG + ".presentation.main.TileServiceMainActivity",
         GMS + "/" + GMS + ".nearby.sharing.ReceiveSurfaceActivity",
         "action:" + GMS + ".RECEIVE_NEARBY",
+        SAMSUNG + "/" + SAMSUNG + ".presentation.main.TileServiceMainActivity",
     };
 
     static String saved(Context c) {

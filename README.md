@@ -4,7 +4,7 @@ A small Android app that adds a Quick Settings tile that opens Quick Share, for 
 
 - Android 7 and later
 - No ads, no trackers, no permissions requested
-- Tries Samsung's Quick Share first, then the Google Play services receive screen
+- Opens Google's Quick Share receive screen, or Samsung's Quick Share if that isn't available
 - Uses the tile icon from the Quick Share already installed on the device, when there is one
 
 ## Build
