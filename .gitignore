@@ -3,3 +3,4 @@ out/
 *.zip
 *.apk
 *.idsig
+signing-key-base64.txt
